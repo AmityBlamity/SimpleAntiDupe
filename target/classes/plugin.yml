@@ -1,0 +1,9 @@
+name: SimpleAntiDupe
+description: Logs instances of Netherite being picked up, clicked, and dropped.
+version: '1.0-SNAPSHOT'
+
+main: com.amitygilmour.simpleAntiDupe.SimpleAntiDupe
+api-version: '1.21'
+
+authors: [ Amity Justice ]
+website: www.amitygilmour.com
