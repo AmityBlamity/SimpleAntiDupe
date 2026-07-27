@@ -16,14 +16,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.logging.Logger;
 
 
-public class NetheriteDetector implements Listener {
+public class DupeEventListener implements Listener {
     // Server logger
     private final Logger logger;
-
-    String logPrefix = "[SimpleAntiDupe]: ";
-
-    public NetheriteDetector () {
-        this.logger = Bukkit.getServer().getLogger();
+    public DupeEventListener(Logger logger) {
+        this.logger = logger;
     }
 
     // EntityPickupItemEvent - Player picked an item up
@@ -35,7 +32,7 @@ public class NetheriteDetector implements Listener {
         ItemStack item = e.getItem().getItemStack();
         if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
         // Notify logs
-        logger.warning(logPrefix + player.getDisplayName() + " acquired " + item + " in " + player.getWorld().getName() + "! Are they duping?");
+        logger.warning(player.getDisplayName() + " acquired " + item + " in " + player.getWorld().getName() + "! Are they duping?");
     }
 
     // InventoryClickEvent - Player clicked an inventory
@@ -48,7 +45,7 @@ public class NetheriteDetector implements Listener {
             if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
             // Notify
             HumanEntity player = e.getWhoClicked();
-            logger.warning(logPrefix + player.getName() + " clicked " + item + "! Are they duping?");
+            logger.warning(player.getName() + " clicked " + item + "! Are they duping?");
         }
     }
 
@@ -59,7 +56,7 @@ public class NetheriteDetector implements Listener {
         ItemStack item = e.getItem();
         if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
         // Notify
-        logger.warning(logPrefix+ item + "was moved from" + e.getSource() + " to" + e.getDestination() + "! Are they duping?");
+        logger.warning(item + "was moved from" + e.getSource() + " to" + e.getDestination() + "! Are they duping?");
     }
 
     // PlayerDropItemEvent - Player dropped item
@@ -72,7 +69,7 @@ public class NetheriteDetector implements Listener {
         // Get player
         Player player = e.getPlayer();
         // Notify
-        logger.warning(logPrefix + player.getName() + " dropped " + item + " in " + player.getWorld().getName() + "! Are they duping?");
+        logger.warning( player.getName() + " dropped " + item + " in " + player.getWorld().getName() + "! Are they duping?");
 
     }
 }
