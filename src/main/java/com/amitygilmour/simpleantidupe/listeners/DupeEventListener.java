@@ -24,11 +24,11 @@ public class DupeEventListener implements Listener {
     }
 
     // Trackable items
-    private static List<Material> trackableItems = List.of(Material.NETHERITE_INGOT, Material.NETHERITE_BLOCK, Material.ANCIENT_DEBRIS, Material.NETHERITE_SCRAP);
+    private static final List<Material> trackableItems = List.of(Material.NETHERITE_INGOT, Material.NETHERITE_BLOCK, Material.ANCIENT_DEBRIS, Material.NETHERITE_SCRAP);
 
     // EntityPickupItemEvent - Player picked an item up
     @EventHandler
-    public void onPlayerPicksUpNetherite(EntityPickupItemEvent e) {
+    public void onEntityPickupItemEvent (EntityPickupItemEvent e) {
         // Is player ?
         if (!(e.getEntity() instanceof Player player)) return;
         // Validate item
@@ -40,7 +40,7 @@ public class DupeEventListener implements Listener {
 
     // InventoryClickEvent - Player clicked an inventory
     @EventHandler
-    public void onPlayerClicksNetheriteInInventory (InventoryClickEvent e) {
+    public void onInventoryClickEvent (InventoryClickEvent e) {
         // Find inventory
         if (!(e.getClickedInventory() == null)) {
             // Validate item
@@ -54,7 +54,7 @@ public class DupeEventListener implements Listener {
 
     // InventoryMoveItemEvent - Player moved items between invs.
     @EventHandler
-    public void onNetheriteMovedBetweenInventories(InventoryMoveItemEvent e) {
+    public void onInventoryMoveItemEvent (InventoryMoveItemEvent e) {
         // Validate item
         ItemStack item = e.getItem();
         if (!trackableItems.contains(item.getType())) return;
@@ -64,7 +64,7 @@ public class DupeEventListener implements Listener {
 
     // PlayerDropItemEvent - Player dropped item
     @EventHandler
-    public void onNetheriteDrop(PlayerDropItemEvent e) {
+    public void onPlayerDropItemEvent (PlayerDropItemEvent e) {
         // Validate item
         Item dropped_item = e.getItemDrop();
         ItemStack item = dropped_item.getItemStack();
