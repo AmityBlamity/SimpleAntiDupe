@@ -1,4 +1,4 @@
-package com.amitygilmour.simpleAntiDupe.listeners;
+package com.amitygilmour.simpleantidupe.listeners;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;

@@ -1,6 +1,6 @@
-package com.amitygilmour.simpleAntiDupe;
+package com.amitygilmour.simpleantidupe;
 
-import com.amitygilmour.simpleAntiDupe.listeners.NetheriteDetector;
+import com.amitygilmour.simpleantidupe.listeners.NetheriteDetector;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class SimpleAntiDupe extends JavaPlugin {
