@@ -1,6 +1,5 @@
 package com.amitygilmour.simpleantidupe.listeners;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Item;
@@ -13,6 +12,7 @@ import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 
@@ -23,6 +23,9 @@ public class DupeEventListener implements Listener {
         this.logger = logger;
     }
 
+    // Trackable items
+    private static List<Material> trackableItems = List.of(Material.NETHERITE_INGOT, Material.NETHERITE_BLOCK, Material.ANCIENT_DEBRIS, Material.NETHERITE_SCRAP);
+
     // EntityPickupItemEvent - Player picked an item up
     @EventHandler
     public void onPlayerPicksUpNetherite(EntityPickupItemEvent e) {
@@ -30,7 +33,7 @@ public class DupeEventListener implements Listener {
         if (!(e.getEntity() instanceof Player player)) return;
         // Validate item
         ItemStack item = e.getItem().getItemStack();
-        if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
+        if (!trackableItems.contains(item.getType())) return;
         // Notify logs
         logger.warning(player.getDisplayName() + " acquired " + item + " in " + player.getWorld().getName() + "! Are they duping?");
     }
@@ -42,7 +45,7 @@ public class DupeEventListener implements Listener {
         if (!(e.getClickedInventory() == null)) {
             // Validate item
             ItemStack item = e.getCurrentItem();
-            if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
+            if (item == null || !trackableItems.contains(item.getType())) return;
             // Notify
             HumanEntity player = e.getWhoClicked();
             logger.warning(player.getName() + " clicked " + item + "! Are they duping?");
@@ -54,7 +57,7 @@ public class DupeEventListener implements Listener {
     public void onNetheriteMovedBetweenInventories(InventoryMoveItemEvent e) {
         // Validate item
         ItemStack item = e.getItem();
-        if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
+        if (!trackableItems.contains(item.getType())) return;
         // Notify
         logger.warning(item + "was moved from" + e.getSource() + " to" + e.getDestination() + "! Are they duping?");
     }
@@ -65,7 +68,7 @@ public class DupeEventListener implements Listener {
         // Validate item
         Item dropped_item = e.getItemDrop();
         ItemStack item = dropped_item.getItemStack();
-        if ((item.getType() != Material.NETHERITE_INGOT) && (item.getType() != Material.NETHERITE_BLOCK) && (item.getType() != Material.ANCIENT_DEBRIS) && (item.getType() != Material.NETHERITE_SCRAP))  return;
+        if (!trackableItems.contains(item.getType())) return;
         // Get player
         Player player = e.getPlayer();
         // Notify
